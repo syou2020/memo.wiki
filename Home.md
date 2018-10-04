@@ -7,3 +7,5 @@
 [研究を加速するChainerファミリー](https://www.slideshare.net/DeepLearningLab/chainer-103530956)
 
 [Chainer Familyで始めるComputer Visionの研究・開発](https://www.slideshare.net/belltailjp/chainer-familycomputer-vision-94834218)
+
+chainercv{mn|ui|cv} ONNX-Chainer
