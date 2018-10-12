@@ -46,6 +46,24 @@ How to pretty print a numpy array by suppressing the scientific notation (like 1
 np.set_printoptions(suppress=True)
 
 如何向 Python NumPy 导入包含数字和文本的数据集，同时保持文本不变？
-dtype='object'
+How to import a dataset with numbers and texts keeping the text intact in python numpy?
+np.genfromtxt(url, delimiter=',', dtype='object')
+
+How to find the percentile scores of a numpy array?
+np.percentile(arr,[50)
+
+
+How to find the correlation between two columns of a numpy array?
+np.corrcoef(iris[:, 0], iris[:, 2])
+
+ How to convert a numeric to a categorical (text) array?
+如何将一个数值转换为一个类别（文本）数组？
+<pre>
+petal_length_bin = np.digitize(iris[:, 2].astype('float'), [0, 3, 5, 10])
+
+# Map it to respective category
+label_map = {1: 'small', 2: 'medium', 3: 'large', 4: np.nan}
+petal_length_cat = [label_map[x] for x in petal_length_bin]
+</pre>
 
 np.random.random　と　np.random.randの違いは何？
