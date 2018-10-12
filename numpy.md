@@ -56,7 +56,7 @@ np.percentile(arr,[50)
 How to find the correlation between two columns of a numpy array?
 np.corrcoef(iris[:, 0], iris[:, 2])
 
- How to convert a numeric to a categorical (text) array?
+■ How to convert a numeric to a categorical (text) array?
 如何将一个数值转换为一个类别（文本）数组？
 <pre>
 petal_length_bin = np.digitize(iris[:, 2].astype('float'), [0, 3, 5, 10])
