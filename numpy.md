@@ -69,6 +69,11 @@ petal_length_cat = [label_map[x] for x in petal_length_bin]
 ■维度增加（1维变为2维，行数不变，增加一列）
 volume = volume[:, np.newaxis]
 
+How to get the positions of top n values from a numpy array?
+np.argsort()[-n:]
+np.argpartition(-a, n)[:n]
+np.sort(a)[-n:]
+np.partition(a, kth=-n)[-n:]
 
 np.random.random　と　np.random.randの違いは何？
 ▲42. How to do probabilistic sampling in numpy?
