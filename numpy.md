@@ -50,7 +50,7 @@ How to import a dataset with numbers and texts keeping the text intact in python
 np.genfromtxt(url, delimiter=',', dtype='object')
 
 How to find the percentile scores of a numpy array?
-np.percentile(arr,[50)
+np.percentile(arr,[50])
 
 
 How to find the correlation between two columns of a numpy array?
@@ -66,4 +66,9 @@ label_map = {1: 'small', 2: 'medium', 3: 'large', 4: np.nan}
 petal_length_cat = [label_map[x] for x in petal_length_bin]
 </pre>
 
+■维度增加（1维变为2维，行数不变，增加一列）
+volume = volume[:, np.newaxis]
+
+
 np.random.random　と　np.random.randの違いは何？
+▲42. How to do probabilistic sampling in numpy?
