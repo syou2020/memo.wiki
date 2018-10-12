@@ -46,6 +46,6 @@ How to pretty print a numpy array by suppressing the scientific notation (like 1
 np.set_printoptions(suppress=True)
 
 如何向 Python NumPy 导入包含数字和文本的数据集，同时保持文本不变？
-dtype=object
+dtype='object'
 
 np.random.random　と　np.random.randの違いは何？
