@@ -84,6 +84,9 @@ np.argmax(arr,axis=1)
 doublediff=np.diff(np.sign(np.diff(arr)))
 np.where(doublediff==-2)[0]+1
 
+从字符数组中随机选取N个
+np.take(list('abcdefgh'), np.random.randint(N, size=30))
+
 
 np.random.random　と　np.random.randの違いは何？
 ▲42. How to do probabilistic sampling in numpy?
