@@ -87,3 +87,5 @@ np.where(doublediff==-2)[0]+1
 
 np.random.random　と　np.random.randの違いは何？
 ▲42. How to do probabilistic sampling in numpy?
+
+能力大评估
