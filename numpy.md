@@ -75,5 +75,15 @@ np.argpartition(-a, n)[:n]
 np.sort(a)[-n:]
 np.partition(a, kth=-n)[-n:]
 
+如何在 2 维 NumPy 数组中找到每一行的最大值
+np.amax(arr, axis=1)
+np.apply_along_axis(np.max, arr,axis=1)
+np.argmax(arr,axis=1)
+
+如何在一个 1 维数组中找到所有的局部极大值（peak）？
+doublediff=np.diff(np.sign(np.diff(arr)))
+np.where(doublediff==-2)[0]+1
+
+
 np.random.random　と　np.random.randの違いは何？
 ▲42. How to do probabilistic sampling in numpy?
