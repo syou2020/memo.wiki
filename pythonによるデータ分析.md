@@ -37,6 +37,34 @@ np.linalg
 np.linspace
 </pre>
 
+■python
+a='700'
 
+reflaction
+getattr,setattr,hasattr
+getattr(a,'split')
+
+ダックタイピング
+どんなattrあるのか？
+In [26]: a.*code*?
+a.decode
+a.encode
+
+tupleの集合計算
+('a','b') + ('c','d') =>('a','b','c','d') 
+('a','b') * 4 =>('a','b','a','b','a','b','a','b',) 
+a,b=b,a
+a,b,*_=1,2,3,4,5
+
+listの連結：extend>+の性能
+二分探索とソートされたリストの管理：bisect
+zip関数：return Generator,要素数は最も短いシーケンスの要素数
+zip化されたシーケンスを再zipすると：行列変換になる
+reversed:return Generator
+set,集合計算、
+union=|
+intersection=&
+difference=-
+両方含まれない：symmetric_difference=^
 
 
