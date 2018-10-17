@@ -67,4 +67,6 @@ intersection=&
 difference=-
 両方含まれない：symmetric_difference=^
 
+setの内包表記：{exp for val in conllection if cond},set(map(fun,collection))
+
 
