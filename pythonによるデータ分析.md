@@ -141,4 +141,81 @@ df.applymap(f),全て要素でｆ(x)
 df.sort_index(axis,ascending)
 df.sort_values(by=[列名、列名、])
 
+---------------------------------------------
+pd.read_csv(filepath,nrow):only read nrow
+pd.read_csv(filepath,chunksize):one time read chunksize rows
+dates=pd.date_range("1/1/2000",periods=7)
+ts=pd.Series(np.arange(7), index=dates)
+
+基本のcsv.reader(f,dialect)
+header, values=lines[0],lines[1:]
+data_dict={h:v for h,v in zip(header,zip(*values))}
+
+基本のjson.loads(strobj),json.dumps(obj)
+df=pd.read_json(f)
+df.to_json():按列出力
+df.to_json(orient='record'):按行出力
+
+pd.read_html(f)
+lxml.objectify.parse(open(f)).getroot()
+
+HDF5:階層型データ、ディクショナリー
+I/Oバウントの時、大幅に加速できる
+stror=pd.HDFStore('fielname.h5')
+store['key']=df
+df.to_hdf
+df.read_hdf
+
+excel
+xlsx=pd.ExcelFile(fpath)
+df=pd.read_excel(xlsx, 'sheet')
+writer=pd.ExcelWriter(fpath)
+df.to_excel(writer, 'sheetn')
+writer.save()
+
+import request
+response=request.get(url)
+data=response.json()
+
+database
+import sqla1chemy as sqla
+db=sqla.create_engine("sqlite:///mydb.sqlite")
+df=pd.read_csv(sql, db)
+
+●データクリーニング
+■欠損値
+df.dropna(axis,how='all|any')
+df.fillna(values,method,axis)
+df.isnull
+df.notnull
+
+■重複値
+df.duplicated(subset)
+df.drop_duplicates(subset,keep='first|last')
+
+■変換
+df['column'].str.lower()
+df['column'].map(fun|values):column列作主表，column列为结合条件进行结合
+df.replace({前：後,})
+
+indexのlabelの変換
+df.index.map(fun)
+df.rename(index={}|fun,columns={}|fun)
+df.rename(index=str.lower,columns=str.title,axis,copy, replace)
+
+■離散化とbining(按段分类)
+cats=pd.cut(ages,bins,labels)
+cats.codes
+cats.categories
+pd.value_counts(cats)
+
+bin的划分方式 ：个数维度，数值维度
+数值维度平均4等分pd.cut(ages,4)
+个数维度平均4等分pd.qcut(ages,4)
+数值维度自定义的bins:[18,25,30,35]:pd.qcut(ages,bins)
+
+■外れ値の検出と除去
+df[cond]:返回view，shape不变，cond为false的位置为NaN，df[cond]=5,只会给True的位置设置值
+series[cond]:只返回为True的view
+
 </pre>
