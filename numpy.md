@@ -93,6 +93,12 @@ np.take(list('abcdefgh'), np.random.randint(N, size=30))
 np.random.random　と　np.random.randの違いは何？
 ▲42. How to do probabilistic sampling in numpy?
 
+15. 如何创建一个 Python 函数以对 NumPy 数组执行元素级的操作？
+pair_max = np.vectorize(maxx, otypes=[float])
+a = np.array([5, 7, 9, 8, 6, 4, 5])
+b = np.array([6, 3, 4, 8, 9, 7, 1])
+pair_max(a, b)
+
 能力大评估
 https://www.machinelearningplus.com/python/101-pandas-exercises-python/
 </pre>
