@@ -218,4 +218,100 @@ bin的划分方式 ：个数维度，数值维度
 df[cond]:返回view，shape不变，cond为false的位置为NaN，df[cond]=5,只会给True的位置设置值
 series[cond]:只返回为True的view
 
+np.random.shuffle(arr)と同じ機能の
+df.iloc[np.random.permutation(len(df))]
+df.take[np.random.permutation(len(df))]
+
+非復元抽出
+df.sample(n=3)：ランダムに3行抽出
+抽出したデータ重複可能の場合
+df.sample(n=x,replace=True)
+
+one hot値生成、
+arr=['c','d','a']
+pd.get_dummies(arr)
+   a  c  d
+0  0  1  0
+1  0  0  1
+2  1  0  0
+
+pd.get_dummies(arr, prefix='key')
+   key_a  key_c  key_d
+0      0      1      0
+1      0      0      1
+2      1      0      0
+
+表示変数やダミー変数の計算
+movies['gen'][:2]
+gen={y for x in movies['gen'].str.split('|') for y in x}
+dummies=pd.DataFrame(np.zeros((len(movies),len(gen))), columns=gen)
+for i, x in enumerate(movies['gen']):
+    dummies.iloc[i,dummies.columns.get_indexer(x.split('|'))]=1
+	
+pd.get_dummies(pd.cut(series,bins))	
+
+文字列
+分割
+val="skkd:mmm:dd"
+a=[x.strip() for x in val.split(":")]
+連結
+"*".join(a)
+部分文字列検索
+"dd" in val
+val.index("dd")
+val.find("dd")
+val.count("d")
+val.replace("dd", "ff")
+val.startwith,endwith
+val.ljust(width,fillchar)
+val.rjust(width,fillchar)
+
+正規表見
+パターンマッチング,文字列置換、文字列分割
+import re
+text="a  bin test  re"
+regex=re.compiler("\s+")
+re.split("\s+", text)
+regex.split(text) //こちは早い、ＣＰＵサイクルを減らす
+
+regex.findall(text)
+regex.search(text) 最初にマッチした１つだけを戻る
+regex.match(text) textの先頭にマッチしたかを戻る
+regex.sub(replacval,text)
+raw とエスケープ
+r'c:\x'と 'c:\\x'は同じ意味
+
+pattern=r'[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}'
+pattern_group=r'([A-Z0-9._%+-]+)@([A-Z0-9.-]+)\.([A-Z]{2,4})'
+regex.sub(r'username: \1, domain: \2, suffix: \3',text)
+regex.subn(r'username: \1, domain: \2, suffix: \3',text):最初にマッチしたＮ個をsub
+
+pandas　NaN値時、飛ばしてerrorにならないように series.strから文字列メソッドを呼び
+series.str.findall ,match, replace
+
+階層型インデックス
+group baseの操作、部分集合に便利
+df2=df.set_index([列名,])
+df2.reset_index()
+
+indexの順序変換
+df.swaplevel()
+df.sort_index(level=n)
+
+#group by lever
+df.sum(level='name',axis)
+
+表连接
+pd.merge(left, right, how='inner', on=None, left_on=None, right_on=None, left_index=False, right_index=False, sort=False, suffixes=('_x', '_y'), copy=True, indicator=False, validate=None)
+indexを结合列とする
+pd.merge(left, right, left_on=['key1','key2'], right_index=True) 
+インスタンスメソッドjoinもindexを结合列とする
+df1.join(others, on=None, how='left', lsuffix='', rsuffix='', sort=False)
+
+連結concate,axis=0(defalt),行方向堆叠，行数确定，相同列名放在同一列
+連結concate,axis=1        ,列方向堆叠，列数确定，相同行名放在同一行
+pd.concat(objs, axis=0, join='outer', join_axes=None, ignore_index=False, keys=None, levels=None, names=None, verify_integrity=False, copy=True)
+
+df1のNaNをdf2の同じindexのnot NaNを使って補完
+dfa.combine_first(df2)
 </pre>
