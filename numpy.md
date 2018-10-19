@@ -1,7 +1,7 @@
 https://www.machinelearningplus.com/python/101-numpy-exercises-python/
 How to create a boolean array
 np.ones((3,3), dtype=bool)
-
+<pre>
 复制数组
 np.r_[np.repeat(a, 3), np.tile(a, 3)]
 
@@ -58,13 +58,13 @@ np.corrcoef(iris[:, 0], iris[:, 2])
 
 ■ How to convert a numeric to a categorical (text) array?
 如何将一个数值转换为一个类别（文本）数组？
-<pre>
+
 petal_length_bin = np.digitize(iris[:, 2].astype('float'), [0, 3, 5, 10])
 
 # Map it to respective category
 label_map = {1: 'small', 2: 'medium', 3: 'large', 4: np.nan}
 petal_length_cat = [label_map[x] for x in petal_length_bin]
-</pre>
+
 
 ■维度增加（1维变为2维，行数不变，增加一列）
 volume = volume[:, np.newaxis]
@@ -95,3 +95,4 @@ np.random.random　と　np.random.randの違いは何？
 
 能力大评估
 https://www.machinelearningplus.com/python/101-pandas-exercises-python/
+</pre>
