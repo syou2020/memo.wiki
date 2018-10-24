@@ -314,4 +314,21 @@ pd.concat(objs, axis=0, join='outer', join_axes=None, ignore_index=False, keys=N
 
 df1のNaNをdf2の同じindexのnot NaNを使って補完
 dfa.combine_first(df2)
+
+---------------------------
+縦持ち：类似-个对象的多个属性放在多行中保存
+横持ち：类似-个对象的多个属性放在多列中保存
+
+df.stack(level=-1, dropna=True):列名ー＞行のvalue(每一行中嵌套N个行，这个N行value为列名转过来的)、欠損値を削除
+df.unstack(level=-1, fill_value=None)：行のvalueー＞列名(每一列中嵌套N个列，这个列名为行のvalue转过来的)、欠損値をNaNで補完
+
+縦持ち-＞横持ちへのピボット
+pivot(index=None, columns=None, values=None)
+下記２つ方法の結果は同じ
+df.pivot('列名１','列名2') ：'列名2'のvalueー＞列名
+df.set_index(['列名１','列名2']).unstack('列名2')：'列名2'のvalueー＞列名
+
+横持ち-＞縦持ちへのピボット
+pd.melt(frame, id_vars=None, value_vars=None, var_name=None, value_name='value', col_level=None)
+pivotが１つの列を新たなdataframeの複数の列へと分解するのに対して、pandas.meltは複数の列を1つ列へとマージする。
 </pre>
