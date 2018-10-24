@@ -331,4 +331,45 @@ df.set_index(['列名１','列名2']).unstack('列名2')：'列名2'のvalueー�
 横持ち-＞縦持ちへのピボット
 pd.melt(frame, id_vars=None, value_vars=None, var_name=None, value_name='value', col_level=None)
 pivotが１つの列を新たなdataframeの複数の列へと分解するのに対して、pandas.meltは複数の列を1つ列へとマージする。
+-----------------------------------------
+
+notebook:%matplotlib notebook
+ipython:%matplotlib 
+可視化概念：
+fig=plt.figure()
+ax1=fig.add_subplot(2,2,1)
+ax2=fig.add_subplot(2,2,2)
+ax3=fig.add_subplot(2,2,3)
+plt.plot()#只会把表画在最后一个ax3上，
+ax1のインスタンスメソッドを呼ぶと、在ax1上绘图
+
+plt.subplots(nrows=1, ncols=1, sharex=False, sharey=False, squeeze=True, subplot_kw=None, gridspec_kw=None, **fig_kw)
+#一个大图，六个小图
+fig, axes = plt.subplots(2,3)
+
+#小图的空白设置
+subplots_adjust(left=None, bottom=None, right=None, top=None,wspace=None, hspace=None)
+
+plot(linestyle,color,marker)
+plt.xlim(),
+plt.xticks(),
+plt.xticklabels()
+
+
+#分组统计频率
+pd.crosstab()
+各行の合計が1になるように
+df.div(df.sum(1),axis=0)
+df.plot.bar()
+import seaborn as sns
+sns.barplot()
+
+ヒストグラムは値の頻度を離散データとして、各データポイントは等間隔に置かれた個々のビンに分けて入れられ、各ビンの中のデータポイントの数がプロットされます。
+sns.distplot
+sns.regplot
+sns.pairplot
+sns.factorplot
+
+他の可視化ツール
+Bokeh,Plotly
 </pre>
