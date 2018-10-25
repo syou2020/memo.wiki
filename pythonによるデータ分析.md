@@ -430,4 +430,50 @@ df.pivot_table(values=None, index=None, columns=None, aggfunc='mean', fill_value
 
 #groupby(df.colum1 and df.colum2).apply(count)の結果とほぼ同じ、只是column的所在位置不一样
 pd.crosstab(df.colum1,df.colum2)
+
+-----------------------------------------
+from datetime import datetime,date,time,timedelta,tzinfo
+datetime ->str 
+str(datetime)
+datetime.strftime
+
+str -> datetime
+datetime.strptime
+from dateutil.parser import parse
+parse(str)
+pd.to_datetime()
+
+時系列のindexは、時間でデータで抽出,viewを返す、コピーではない
+ts['1/6/2011', '1/11/2011']
+ts.truncate()
+
+index重複あるか
+df.index.is_unique
+pd.date_range(start=None, end=None, periods=None, freq='D', tz=None, normalize=False, name=None, closed=None, **kwargs)
+pd.period_range(start=None, end=None, periods=None, freq='D', name=None)
+
+#数据往前移动
+ts.shift(-2)
+
+#数据往后移动
+ts.shift(2)
+
+#indexと数据、往后移动
+ts.shift(2, freq='M')
+
+#timezone
+ts.tz_localize
+ts.tz_convert
+
+timestampから期間への変換（とその逆）
+ts.to_period
+ts.to_timestamp
+
+再サンプリングとは時系列をある頻度から別の頻度に変換すること
+高い頻度のデータを集約して低い頻度のデータにすることをダウンサンプリング、逆はアップサンプリング
+#groupbyと似たＡＰＩ、loffsetはindexのoffset
+df.resample(rule, how=None, axis=0, fill_method=None, closed=None, label=None, convention='start', kind=None, loffset=None, limit=None, base=0, on=None, level=None)
+
+窓関数
+df.rolling(期間範囲).apply(自定義関数)
 </pre>
