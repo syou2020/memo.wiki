@@ -372,4 +372,62 @@ sns.factorplot
 
 他の可視化ツール
 Bokeh,Plotly
+
+-----------------------------------------
+
+for (k1,k2), group in df.groupby(['key1','key2'])
+pieces=dict(list(df.groupby('key1')))
+df.groupby(df.dtypes, axis=1)
+
+ディクショナリーやシリーズのグループ化
+列方向，多列分为一组
+mapping={'col1':'red','col3':'red','col3':'red','col4':'blue','col5':'blue'}
+df.groupby(mapping,axis=1)
+関数はkeyとする
+df.groupby([mapping,len],axis=1)
+インデックス階層によるgroupby
+df.groupby(level='名',axis=1).count()
+#分位数
+df.groupby('key').quantile(0.9)
+
+自分定義した集約関数の利用はgrouped.aggに渡します。
+def peak_to_peak(arr)
+    arr.max()-arr.min()
+grouped.agg(peak_to_peak)	
+
+＃
+grouped.apply(lambda x:...)
+
+１列または複数列に対して、複数の関数を同時に使って集約
+grouped.agg(['mean','sum','std',peak_to_peak]) ：結果の列名＝＝関数名
+grouped.agg([('foo', 'mean'),('bar',np.std)]) :結果の列名＝＝'foo','bar'
+
+複数の列に対して、それぞれ異なる関数を適用
+grouped.agg({'列名a':np.max,'列名2':'sum'})
+grouped.agg({'列名a':[np.max,'min','mean'],'列名2':'sum'})
+
+group后，按列x排序，取前N条记录
+def top(df, n=5, column='列名Ｘ')
+	return df.sort_values(by=column)[-n:]
+
+top(df)
+df1.groupby('X').apply(top)
+df1.groupby('X').apply(top,n=2,column='Y')
+df.groupby(by=None, axis=0, level=None, as_index=True, sort=True, group_keys=True, squeeze=False, **kwargs)
+
+#分位点とビン分析
+frame = pd.DataFrame({'data1': np.random.randn(1000),
+                      'data2': np.random.randn(1000)})
+quartiles = pd.cut(frame.data1, 4)
+def get_stats(group):
+    return {'min': group.min(), 'max': group.max(),
+            'count': group.count(), 'mean': group.mean()}
+grouped = frame.data2.groupby(quartiles)
+grouped.apply(get_stats).unstack()
+
+#groupby(index and column).apply(aggfunc)の結果とほぼ同じ、只是column的所在位置不一样
+df.pivot_table(values=None, index=None, columns=None, aggfunc='mean', fill_value=None, margins=False, dropna=True, margins_name='All')
+
+#groupby(df.colum1 and df.colum2).apply(count)の結果とほぼ同じ、只是column的所在位置不一样
+pd.crosstab(df.colum1,df.colum2)
 </pre>
