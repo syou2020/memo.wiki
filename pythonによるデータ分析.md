@@ -477,6 +477,49 @@ df.resample(rule, how=None, axis=0, fill_method=None, closed=None, label=None, c
 窓関数
 df.rolling(期間範囲).apply(自定義関数)
 
+pandas Category
+
+Category:unique
+将数据转为Category类型，用Category的code来代替数据值，缩小整体数据的容量
+cat_s=df['key'].astype('category'),カテゴリ変数にすると、groupbyの演算は非常に高速にできます。
+cat_s.cat.codes
+# 往category中增加カテゴリ、不会影响原来的分类数据
+cat_s.cat.set_categories(set([XXX]))
+# one hot
+pd.get_dummies(cat_s)
+
+#apply と　transform
+applyの結果のshape[0],つまり行数はgroupの件数と同じになる
+transformの結果のshape[0],つまり行数はinputの件数と同じになる
+transformに渡す関数はgroup関数の場合：group関数結果をgroup memberにbroadcast
+
+# method chain： df2=df.assign(k=v).groupby('key').k.std()と同じ：
+df2=df.copy()
+df2['k'] = v
+result=df2.groupby('key').k.std()
+
+# sample
+df=load_data()
+df2=df[df['col2']<0]
+df2['k']=df2['col1'] - df2['col1'].mean()
+result=(load_data()
+ [lambda x : x.col2 < 0]
+ .assign(k=lambda x:x.col1-x.col1.meam())
+ .groupby('key')
+ .k.std())
+
+# pipe
+f.(df)とdf.pipe(f)は同じ
+a=f(df,arg1=v1)
+b=g(a,v2, arg3=v3)
+c=h(b,v4, arg5=v5)
+
+df.pipe(f, arg1=v1)
+  .pipe(g, v2, arg3=v3)
+  .pipe(h, v4, arg5=v5)
+
+
+
 --------------------------------------------------
 ipython cmd:
 _:直前に実行したもの出力
