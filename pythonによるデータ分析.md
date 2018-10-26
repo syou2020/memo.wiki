@@ -476,4 +476,65 @@ df.resample(rule, how=None, axis=0, fill_method=None, closed=None, label=None, c
 
 窓関数
 df.rolling(期間範囲).apply(自定義関数)
+
+--------------------------------------------------
+ipython cmd:
+_:直前に実行したもの出力
+__：二つ前に実行したもの出力
+
+_ix:セルＸの入力
+_x:セルＸの出力
+
+%reset:対話名前空間をクリア
+%xdel: 特定オブジェクトへの参照を削除
+%env
+!cmd
+output = !cmd args
+
+# debug
+# ipdb>のｃｍｄ
+# s :step　in
+# n :next step
+# b 12:12行目：　breakpoint
+# c: breakpoint まで実行
+# !変数の値を表示
+# q:debug終了：quit
+# debug statement:再帰的に新しいdebugを起動
+%run -d xx.py
+ipdb> s
+ipdb> b 12
+ipdb> c
+
+代码中设置set_trace():相当于breakpoint
+debug(関数名、param):	启动调试环境，运行函数
+
+%time 
+%timeit
+
+python -m cProfile xx.py
+%run -p -s cumulative xx.py
+# ipython
+%run -p -s cumulative method1(A)
+%prun -s cumulative method1(A) 
+# notebookセルマジック
+%%prun -s cumulative method1(A) 
+
+#行ごとのプロファイリング
+# install
+cond install line_profiler
+# 有効化
+%load_ext line_profiler
+# プロファイリング
+%lprun -f func1 -f func2 method1(A) 
+
+#依存関係を考慮したmodule再読み込み
+import somelib
+import importlib
+importlib.reload(somelib)またはdreload(somelib)
+
+クラスの内容表示javaのtostringと似た
+def __rexp__(self):
+    return XXXXXXX
+	
+ipython_config.py	
 </pre>
