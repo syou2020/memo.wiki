@@ -518,6 +518,83 @@ df.pipe(f, arg1=v1)
   .pipe(g, v2, arg3=v3)
   .pipe(h, v4, arg5=v5)
 
+---------------------------------
+pandas ,numpy,他のＬＩＢ
+ndarrayは仲介役
+df.value =>ndarray =>
+pandasのdataframe.value
+
+データラングリング、モデリング、データサイエンス
+
+np.float64.mro
+np.issubdtype
+# order:C/F
+np.reshape(arr,(4,3), order)
+
+#平坦化:C/F
+arr.ravel()
+arr.flatten
+
+# 配列積み重ね
+np.r_ # row 方向,hstack
+np.c_ # column 方向,vstack
+split,hsplit,vsplit
+# 指定位置repeat
+arr.repeat([2,3],axis=0)
+
+# arr整体copy，列方向2次，行方向3次，
+np.tile(arr, (3,2))
+np.tile(arr, 2)  == np.tile(arr, (1,2))
+
+ufunc
+arr=np.random.randn(5,5)
+arr[::2].sort(1) # 0,2,4行排序
+arr[:,:-1] < arr[:, 1:] # 每一行0到3列 和1到4列比较大小
+np.logic_and.reduce(arr[:,:-1] < arr[:, 1:], axis=1) #以行单位是否已排序
+
+np.add.reduce(arr) # sum 和
+np.add.accumulate(arr) # cumsum 累和
+np.add.reduceat(arr, [0,2,4]) # arr[0:2],arr[2:4],arr[4]のsum
+arr=np.arange(3).repeat([1,2,2]) # [1,2,3]对应np.arange(3)的三个元素， 个数对不上时报错
+arr2=np.arange(5)
+np.multiply.outer(arr, arr2) # new shape(arr和arr2的所有组合) :arr.shape  + arr2.shape
+np.subtract.outer(arr, arr2)
+
+#ufunc ：自定义method
+np.vectorize(method, otype)
+
+arr.sort() :view
+np.sort() :copy
+np.argsort
+
+np.lexsort((arr,arr2)):注意，优先度低的排在前面，
+# 配列の一部分をソートする
+# 配列内で最も小さい要素Ｋ個を取り出す
+np.partition(arr, K)
+arr.take(np.argpartition(arr, k))
+
+ソート済みの配列内で要素を探索
+arr.searchsorted([values],side='left|right')
+
+data=np.floor(np.random.uniform(0, 10000, size=50))
+bins=np.array([0,100,500,10000])
+labels=bins.searchsorted(data)
+pd.Series(data).groupby(labels).mean()
+
+Numba:高速処理ため、pythonコードを機械語にコンパイルする
+import numba as nb
+nb.jit(method名)
+@nb.jit
+def mthod(x,y):
+  .....
+@nb.vectorize  
+def mthod(x,y):
+  .....
+  
+# メモリマップ
+巨大フファイル内の配列全体をメモリに読み込まず、memmapをスライスすると、disk上のデータビューが返されます。
+diskに書き出すにはflushを呼ぶ
+np.memmap
 
 
 --------------------------------------------------
