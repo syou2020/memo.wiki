@@ -518,6 +518,86 @@ df.pipe(f, arg1=v1)
   .pipe(g, v2, arg3=v3)
   .pipe(h, v4, arg5=v5)
 
+-----------------------------------------
+
+json->dict
+import json
+records = [json.load(line) for line in open(path)]
+
+record->filter
+keys = [rec['key'] for rec in records if 'key' in rec]
+
+#　1.
+counts = defaultdict(int) # 初期値０にする、Keyなくでも０返す。
+for x in arr:
+   counts[x] += 1
+
+# 2.
+from collections import Counter
+counts = Counter(arr)
+counts.most_common(10)
+
+# 3
+def top_count(count_dict, n=10):
+    value_key_pairs = [(count, tz) for  tz, count in count_dict.items()]
+	value_key_pairs.sort()
+	value_key_pairs[-n:]
+# 4.pandas
+frame = pd.DataFrame(records)
+frame.info()
+counts = frame['tz'].value_counts()
+counts[:10]
+# key無し
+clean_tz=frame['tz'].fillna('Missing')
+# value無し
+clean_tz[clean_tz == ''] = 'Unknown'
+counts = clean_tz.value_counts()
+	
+cframe = frame[frame.a.notnull]
+cframe['os'] = np.where(cframe['a'].str.contains('Windows'), 'Windows', 'Not Windows')
+agg_counts =cframe.groupby(['tz','os']).size().unstack().fillna(0)
+
+# 按列合计的大小进行排序，返回新的Series
+# indexerの１列目と2列目の間には関連はありません、1列目無視可、
+indexer = agg_counts.sum(1).argsort()
+agg_counts.take(indexer[-10:])
+# 下記と同じ
+agg_counts.sum(1).nlargest(10)
+
+
+pd.options.display.max_rows = 10
+data = pd.merge(pd.merge(ratings, users), movies)
+mean_ratings = data.pivot_table('rating', index='title',  columns='gender', aggfunc='mean')
+ratings_by_title = data.groupby('title').size()
+active_titles = ratings_by_title.index(ratings_by_title >= 250)
+mean_ratings.loc[active_titles]
+
+数据分析研究类别：
+元素集合关系论
+集合的子集分类
+元素，子集，总集的关系
+
+1.各子集的个数，
+2.子集占总集的百分比，排名
+
+3.元素占子集的百分比，排名
+4.元素占总体的百分比，排名
+
+
+5.各子集的时间序列上的数据，上述1，2，3，4
+6.各子集的时间序列上的数据的变化，上述1，2，3，4
+7.各子集的时间序列上的数据的相关性，上述1，2，3，4
+
+
+
+
+data=[{child.tag:child.pyval for elt in root.INDICATOR for child in elt.getchildren() if hasattr(child,'pyval')]
+data=[{child.tag:child.pyval for elt in root.INDICATOR for child in elt.getchildren() if hasattr(child,'pyval')]
+
+
+data2=[ {child.tag:child.pyva for child in elt.getchildren() if hasattr(child,'pyval')}for elt in root.INDICATOR]
+data5=[ {child.tag:child.pyval for child in elt.getchildren() if child.tag not in skip_fields}for elt in root.INDICATOR]
+data6=[ {child.tag:child.pyval for child in elt.getchildren() if child.tag not in skip_fields}for elt in root.INDICATOR]
 ---------------------------------
 pandas ,numpy,他のＬＩＢ
 ndarrayは仲介役
