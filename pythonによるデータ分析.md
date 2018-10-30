@@ -598,6 +598,18 @@ data=[{child.tag:child.pyval for elt in root.INDICATOR for child in elt.getchild
 data2=[ {child.tag:child.pyva for child in elt.getchildren() if hasattr(child,'pyval')}for elt in root.INDICATOR]
 data5=[ {child.tag:child.pyval for child in elt.getchildren() if child.tag not in skip_fields}for elt in root.INDICATOR]
 data6=[ {child.tag:child.pyval for child in elt.getchildren() if child.tag not in skip_fields}for elt in root.INDICATOR]
+
+        df_diff["diff"] = df_diff[['dx', 'dy', 'dz']].apply(lambda x: math.sqrt(x[0]*x[0] + x[1]*x[1]), axis=1)
+        df_diff["id_piy"] = df_diff[['id', 'piy']].apply(lambda x: '{}_{}'.format(x[0], x[1]), axis=1)
+        df_diff["id_pix"] = df_diff[['id', 'pix']].apply(lambda x: '{}_{}'.format(x[0], x[1]), axis=1)
+        df_diff["id_no_yaw_pitch"]=df_info[['id', 'no', 'pix', 'piy']].apply(lambda x: '{}_{}_{}_{}'.format(x[0], x[1], x[2], x[3], ), axis=1)
+        df_diff.groupby("id_pix").mean().to_csv(report_file_name + "_each_pix.csv")
+        df_diff.groupby("id").mean().to_csv(report_file_name + "_each_id.csv")
+        df_diff.groupby("id_no_yaw_pitch").mean().to_csv(report_file_name + "_each_id_no_yaw_pitch.csv")
+        df_diff.sort_values(by=['id', 'diff']).to_csv(report_file_name + "_all.csv")
+        df_diff.groupby("id_no_yaw_pitch").apply(lambda x :np.var(x, axis=0)).sort_values(by=['id']).to_csv(report_file_name + "_all_var.csv")
+
+
 ---------------------------------
 pandas ,numpy,他のＬＩＢ
 ndarrayは仲介役
