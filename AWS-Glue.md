@@ -41,3 +41,33 @@ ETL 作业使用的架构版本也保存在历史记录中。
 [ETL 脚本编程](https://docs.aws.amazon.com/zh_cn/glue/latest/dg/aws-glue-programming.html)
 
 [AWS Glue API](https://docs.aws.amazon.com/zh_cn/glue/latest/dg/aws-glue-api.html)
+
+<pre>
+将 Python 和 AWS Glue 一起使用
+install:
+python2.7
+aws cli
+AWS SDK for Python (Boto 3)
+
+在 AWS Glue 中传递和访问 Python 参数:key-value形(JSONに変換し易いため)
+
+只要是用纯 Python 编写的，就可以将 Python 扩展模块和库与您的 AWS Glue ETL 脚本一起使用。
+C 库 (如 pandas) 目前不受支持，用其他语言编写的扩展也不受支持。 
+
+#1.创建 AWS Glue 客户端的实例
+import boto3
+glue = boto3.client(service_name='glue', region_name='us-east-1',
+              endpoint_url='https://glue.us-east-1.amazonaws.com')
+
+#2.创建作业。您必须使用 glueetl 作为名称的 ETL 命令，如以下代码所示
+myJob = glue.create_job(Name='sample', Role='Glue_DefaultRole',
+                          Command={'Name': 'glueetl',
+                                   'ScriptLocation': 's3://my_script_bucket/scripts/my_etl_script.py'}
+                                   
+#3.启动JOB
+myNewJobRun = glue.start_job_run(JobName=myJob['Name'])
+
+#4.获取作业状态
+status = glue.get_job_run(JobName=myJob['Name'], RunId=myNewJobRun['JobRunId'])
+print status['myNewJobRun']['JobRunState']
+</pre>
