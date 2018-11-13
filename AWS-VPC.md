@@ -5,6 +5,12 @@ S3 では、リージョンを選択する必要はありません。
 ユーザ：aws user, IAM user
 アクセス認証：コンソール(user,pass)、API(Access key,Secret access key)
 SSH接続:keyname(公＝pem文字列,私＝pem文字列により生成したフィンガープリント)
+telaterm:
+host:ec2のpublic dns
+ssh2,port=22
+user:ec2-user
+rsa:ec2コンソールで生成したキーペアのkeyname1.pemのファイルを指定
+
 
 
 VPC  
