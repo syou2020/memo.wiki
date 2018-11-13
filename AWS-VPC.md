@@ -25,3 +25,30 @@ VPC
 |サポートルール	|許可のみ、未設定は拒否	|許可と拒否	
 |戻り通信	|ステートフル（全部許可）	|ステートレス（設定必須)	
 |評価基準	|すべて可の時、可	|ルール番号の若い順から評価	
+
+
+AWS CLI
+<pre>
+boto: python
+pip install awscli
+windows:https://s3.amazonaws.com/aws-cli/AWSCLI64.msi
+
+aws configure -profile default-user
+
+AWS Access Key ID [None]: *****
+AWS Secret Access Key [None]: ******
+Default region name [None]: ap-northeast-1
+Default output format [None]: text
+
+#確認
+aws ec2 describe-security-groups
+
+aws 基本的オプション 
+--profile
+--region
+--output
+--filters
+--query "key=value,..."
+
+aws help
+</pre>
