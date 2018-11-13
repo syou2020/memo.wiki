@@ -2,6 +2,11 @@ IAM権限周りの設定:
 IAM では、リージョンを選択する必要はありません。  
 S3 では、リージョンを選択する必要はありません。  
 
+ユーザ：aws user, IAM user
+アクセス認証：コンソール(user,pass)、API(Access key,Secret access key)
+SSH接続:keyname(公＝pem文字列,私＝pem文字列により生成したフィンガープリント)
+
+
 VPC  
 
 | 設定名	| 設定割当最小単位 | コメント |  
