@@ -174,4 +174,10 @@ CREATE EXTERNAL TABLE elb_parquet(
   request_timestamp string, 
   elb_name string, 
   request_ip string);
+
+
+Excludeパターン効果の違い
+S3データストアとJDBCデータストアでは、同じ様にExcludeパターンを指定できますが、実は機能や目的が異なります。
+* Amazon S3 データストアの場合は、読込まないファイル名のパターンを指定することでスキャンの対象となるデータファイルをフィルタできます。
+* JDBC データストアの場合は、クロールしないテーブルの指定であり、データそのものはフィルタしません。
 </pre>
