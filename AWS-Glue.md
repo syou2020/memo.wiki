@@ -80,6 +80,9 @@ myNewJobRun = glue.start_job_run(JobName=myJob['Name'])
 status = glue.get_job_run(JobName=myJob['Name'], RunId=myNewJobRun['JobRunId'])
 print status['myNewJobRun']['JobRunState']
 </pre>
+EC2（Zeppelin）インスタンスが AWS Glueを利用するロール（AWSGlueForEC2Role）を作成します。このロールは AWS Glue サービスが実行やリソースにアクセスするための権限を指定します。
+AwsGlueServiceRole
+AwsGlueServiceNotebookRole
 
 Red shift DBにアクセスしたい場合、Redshiftに対するアクセス権限をAWS Glue Serviceに付与  
 ![IAMポリシー](https://cdn-ssl-devio-img.classmethod.jp/wp-content/uploads/2017/09/AWS-Glue-IAM-Permission-Setting.png)
