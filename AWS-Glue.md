@@ -90,4 +90,88 @@ Red shift DBにアクセスしたい場合、Redshiftに対するアクセス権
 ![IAM](https://cdn-ssl-devio-img.classmethod.jp/wp-content/uploads/2017/09/PopulateCatalog-vpc-endpoint.png)
 ![security group](https://cdn-ssl-devio-img.classmethod.jp/wp-content/uploads/2017/09/aws-glue-security-group-setting1.png)
 
+<pre>
+Redshift-Redshift間のETLでしたが、中間ファイルをS3で持つので、S3-Redshift間やRedshift-S3間、その他のDB間との組み合わせでもS3を介して、ETLができる仕組みになっていることがご理解いただけたと思います。
+DynamicFrameはAWS Glueで独自に定義されたデータ構造のようです。
+DataFrameのようなテーブル形式でデータ
+DataFrameと異なり列ごとのデータ型が異なるものにも柔軟な対応が可能
 
+という特徴があるようです。
+
+Spark  AWS Glue
+DataFrame DynamicFrame
+Row  DynamicRecord
+
+Athena 
+SQLを使用したS3でのデータクエリ
+
+Scalaの利点：
+SparkのコードはScalaによって書かれていることもあり、Pythonと比較して一般的なSpark2.1ではSparkが提供する機能やライブラリの全てが利用できます。DataFrameが登場するまでRDDに対するPythonのクエリの速度はScalaの同じクエリに比べて半分以下になることもありました。なお、クエリのパフォーマンスの低下の原因は、PythonとJVM間でのコミュニケーションのオーバーヘッドによるものです。
+
+
+Scalaのユースケース：
+既存のSparkのETLコードをAWS Glueに移行する場合、Scalaであれば利点でも述べた通り、Pythonと比較して一般的なScalaはSparkが提供する機能やライブラリのより多くが利用でき、Pythonで生じる性能低下の懸念がありません。AWSのGlueの入出力の仕組みを利用して、Data SourceからDynamicFrameの生成と、Data TargetへDynamicFrameを出力する以外は、既存のSparkのETLコードをそのまま置き換えることが可能であると考えられます。
+
+
+ScalaでDataSetを利用する
+AWS GlueのクエリエンジンであるSpark2.1では、DataFrameとDataSetが統合されており、DataSetはScalaから利用できます。なお、PythonでDataset APIが実装されていない理由の一つは、Pythonが型安全な言語ではないためです。
+
+Spark之RDD ：
+https://www.cnblogs.com/qingyunzong/p/8899715.html
+RDD（Resilient Distributed Dataset）叫做弹性分布式数据集，是Spark中最基本的数据抽象
+
+
+AWS Glueコンソールのメトリクスの参照では５分毎の表示となりますが、CloudWatch Metric Dashboardsでは、30秒ごとにMetricを参照できます。
+
+AWS Glueプロファイルを使用して30秒ごとにCloudWatchに測定値を送信し、AWS Glue Metrics Dashboardが1分に1回報告します。
+特定のExecutorがホットな状態なのか、そしてボトルネックの要因（CPU、メモリ、IO）が何かを把握するのは可能
+コードのデバッグ、データの問題の特定、CPUキャパシティの計画に役立ちます
+
+
+spark sql:
+カラムの関数適用、条件（CASE〜WHEN）による編集、データのフィルタ、データの集計などは、AWS Glueが標準で提供しているTransform や Apache SparkのDataFrameの関数を用いて、コードを書かなければなりません。
+複雑な処理もSQLのほうが簡潔に書ける場合が多いので、メンテナンスを重視するのであれば、SQLでETLができないか検討すると良いでしょう。
+
+
+Parquetフォーマットに変換することでAthena、Redshift Spectrum、EMRからより高速にクエリできるようになります。
+
+
+ネストしていないキーバリュー形式のJSONファイルは、sparkSession.read.json(<file_path>)で、DataFrameに変換できます。しかし、ネストしたJSONファイルは、この方式ではネストしたJSON形式を認識できません。
+
+#ネストされたJSONデータをキーバリューのJSONデータに変換する機能：
+dfc_root_table_name = "root" # default value is "roottable"
+relationalize1 = Relationalize.apply(
+    frame = datasource_df, 
+    staging_path = "s3://mybucket/glue/tmp", 
+    name = dfc_root_table_name, 
+    transformation_ctx = "relationalize1")
+result_data = relationalize1.select(dfc_root_table_name)
+# キーバリューのJSONデータをCSVに出力
+datasink2 = glueContext.write_dynamic_frame.from_options(frame = result_data, connection_type = "s3", connection_options = {"path": glue_relationalize_output_s3_path}, format = "csv", transformation_ctx = "datasink2")
+
+
+#Dataframeによるパーティション出力
+df_out = applymapping1.toDF()
+partition_keys=['sales_date']
+df_out.repartition(*partition_keys).write.partitionBy(partition_keys).mode("append").csv("s3://mybucket/posdata")
+
+
+#Dynamicframeによるパーティション出力
+datasink2 = glueContext.write_dynamic_frame.from_options(frame = applymapping1, connection_type = "s3", connection_options = {"path": "s3://mybucket/posdata", "partitionKeys": ["sales_date"]}, format = "csv", transformation_ctx = "datasink2")
+
+
+#AWS Glue の Pushdown Predicates を用いてすべてのファイルを読み込むことなく、パーティションをプレフィルタリングする
+#不要なデータを読まないことでデータの生成・破棄のコストが下がり、結果的にパフォーマンスが向上、、コスト削減が期待できます。
+partition_predicate="year='2015' and month='01' and day='01'"
+datasource0 = glueContext.create_dynamic_frame.from_catalog(
+                  database = "default", 
+                  table_name = "elb_parquet", 
+                  push_down_predicate = partition_predicate
+                  transformation_ctx = "datasource0")
+                  
+AthenaなかでS3テーブルを作成：                  
+CREATE EXTERNAL TABLE elb_parquet(
+  request_timestamp string, 
+  elb_name string, 
+  request_ip string);
+</pre>
