@@ -1,4 +1,13 @@
+架构  
+![架构](https://docs.aws.amazon.com/zh_cn/glue/latest/dg/images/HowItWorks-overview.png)
 
+半结构化架构转换为关系架构  
+![半结构化架构转换为关系架构](https://docs.aws.amazon.com/zh_cn/glue/latest/dg/images/HowItWorks-schemaconversion.png)
+
+基本工作流程和步骤  
+![基本工作流程和步骤](https://docs.aws.amazon.com/zh_cn/glue/latest/dg/images/AuthorJob-overview.png)
+
+![ ETL 工作流程](https://docs.aws.amazon.com/zh_cn/glue/latest/dg/images/MonitorJobRun-overview.png)
 [AWS Glue](https://docs.aws.amazon.com/ja_jp/glue/latest/dg/what-is-glue.html)
 <pre>
 在 AWS Glue 数据目录 中定义表
