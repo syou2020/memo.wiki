@@ -1,4 +1,5 @@
 ref:https://blog.csdn.net/tuzixini/article/details/82013230
+<pre>
 # adminで実行
 
 # Yを入力
@@ -26,3 +27,4 @@ Hostname ec2-18-179-205-72.ap-northeast-1.compute.amazonaws.com
 IdentityFile C:\Users\btshoukka\.ssh\id_rsa 
 
 ssh ec2
+</pre>
