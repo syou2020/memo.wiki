@@ -1,3 +1,4 @@
+ref:https://blog.csdn.net/tuzixini/article/details/82013230
 # adminで実行
 
 # Yを入力
