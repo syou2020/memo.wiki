@@ -73,8 +73,9 @@ print status['myNewJobRun']['JobRunState']
 </pre>
 
 Red shift DBにアクセスしたい場合、Redshiftに対するアクセス権限をAWS Glue Serviceに付与  
+![IAMポリシー](https://cdn-ssl-devio-img.classmethod.jp/wp-content/uploads/2017/09/AWS-Glue-IAM-Permission-Setting.png)
+
 ![IAM](https://cdn-ssl-devio-img.classmethod.jp/wp-content/uploads/2017/09/PopulateCatalog-vpc-endpoint.png)
 ![security group](https://cdn-ssl-devio-img.classmethod.jp/wp-content/uploads/2017/09/aws-glue-security-group-setting1.png)
 
 
-![IAMポリシー](https://cdn-ssl-devio-img.classmethod.jp/wp-content/uploads/2017/09/AWS-Glue-IAM-Permission-Setting.png)
