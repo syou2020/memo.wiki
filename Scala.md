@@ -387,4 +387,34 @@ $ scalac Test.scala
 $ scala Test
 10
 10 是 5 的两倍！
+
+object HelloWorld {
+    def main(args: Array[String]): Unit = {
+        println("Hello, world!")
+    }
+} 
+
+$ scalac HelloWorld.scala
+$ scala HelloWorld.scala
+
+
+Scala 特性
+面向对象特性
+Scala是一种纯面向对象的语言，每个值都是对象。对象的数据类型以及行为由类和特质描述。
+类抽象机制的扩展有两种途径：一种途径是子类继承，另一种途径是灵活的混入机制。
+这两种途径能避免多重继承的种种问题。
+
+函数式编程
+Scala也是一种函数式语言，其函数也能当成值来使用。
+
+静态类型
+Scala具备类型系统，通过编译时检查，保证代码的安全性和一致性。
+
+并发性
+Scala使用Actor作为其并发模型，Actor是类似线程的实体，通过邮箱发收消息。
+Actor可以复用线程，因此可以在程序中可以使用数百万个Actor,而线程只能创建数千个。
+在2.10之后的版本中，使用Akka作为其默认Actor实现。
+
+#環境PATH設定
+SCALA_HOME:D:\Program Files（x86）\scala 
 </pre>
