@@ -9,3 +9,5 @@
 [Chainer Familyで始めるComputer Visionの研究・開発](https://www.slideshare.net/belltailjp/chainer-familycomputer-vision-94834218)
 
 chainercv{mn|ui|cv} ONNX-Chainer
+
+[SDKMAN](https://sdkman.io/sdks)
