@@ -39,3 +39,5 @@ teardown() {
   [ "${lines[0]}" = "Success!" ]
 }
 </pre>
+
+[位置パラメーターの一括展開 $* $@ "$*" "$@" の違いを知れ](https://fumiyas.github.io/2016/12/15/positional-parameters.sh-advent-calendar.html)
