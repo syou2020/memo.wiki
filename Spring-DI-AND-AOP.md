@@ -1,5 +1,6 @@
 <pre>
 https://blog.csdn.net/javazejian/article/details/54561302#自动装配与注解注入
+https://blog.csdn.net/javazejian/article/details/56267036
 
 Spring IOC 也是一个java对象，在某些特定的时间被创建后，可以进行对其他对象的控制，包括初始化、创建、销毁等。
 我们可以把IoC模式看做是工厂模式的升华，可以把IoC看作是一个大工厂，只不过这个大工厂里要生成的对象都是在配置文件(XML)中给出定义的，
