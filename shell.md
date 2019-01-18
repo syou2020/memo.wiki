@@ -2,7 +2,7 @@
 [Shell 进阶指南](https://blog.csdn.net/wh211212/article/details/75186389)
 
 [Unix shell](https://unix-shell.zeef.com/caleb.xu)
-
+[Linux中 set、env、declare、exportなど,shell変数の区別](https://www.cnblogs.com/wfwenchao/p/6139039.html)
 
 [Batsを使って手軽にCLIプログラムのテストをする](https://qiita.com/5t111111/items/c4a382c7dd896c353d03)
 
