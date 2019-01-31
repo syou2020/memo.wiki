@@ -53,4 +53,8 @@ grep -v "[$]{" ${ENV_PROPERTIES} | sed -e 's/=/="/' | sed -e 's/$/"/' > /tmp/env
 . /tmp/env.properties.$$
 grep "[$]{" ${ENV_PROPERTIES} | sed -e 's/=/="/' | sed -e 's/$/"/' > /tmp/env.properties.$$
 . /tmp/env.properties.$$
+
+【 vmstat 】コマンド――仮想メモリやディスクI/Oの統計情報を表示する
+vastat -a 1
+top
 </pre>
