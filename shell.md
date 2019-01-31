@@ -47,8 +47,10 @@ $*, $@ の場合 (ダブルクォートに括られていない $*, $@):
 "$*", "$@"の場合:
 位置パラメーターの各値が展開されます。それだけです。 パラメーターの数は変化せず、ワード分割や各種展開もされません。
 
+<pre>
 #properties　キー＝valueを変数に変更
 grep -v "[$]{" ${ENV_PROPERTIES} | sed -e 's/=/="/' | sed -e 's/$/"/' > /tmp/env.properties.$$
 . /tmp/env.properties.$$
 grep "[$]{" ${ENV_PROPERTIES} | sed -e 's/=/="/' | sed -e 's/$/"/' > /tmp/env.properties.$$
 . /tmp/env.properties.$$
+</pre>
