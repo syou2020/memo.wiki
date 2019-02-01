@@ -11,3 +11,5 @@
 chainercv{mn|ui|cv} ONNX-Chainer
 
 [SDKMAN](https://sdkman.io/sdks)
+
+[优质免费在线学习网站 ](https://www.cnblogs.com/IcanFixIt/p/6926996.html)
