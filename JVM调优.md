@@ -81,5 +81,10 @@ Full GC
 于是我就去了年老代那边，年老代里，人很多，并且年龄都挺大的，我在这里也认识了很多人。
 在年老代里，我生活了20年(每次GC加一岁)，然后被回收。
 
-
+jvisualvm工具使用
+http://www.cnblogs.com/wade-xu/p/4369094.html
+准备工作
+ｊｄｋのbinフォールダのjvisualvm  を起動
+StringBuffer类型的 全局变量 tempOOM 占用内存特别大， 注意局部变量是无法通过 堆dump来得到分析结果的。
+另外，对于“堆 dump”来说，在远程监控jvm的时候，VisualVM是没有这个功能的，只有本地监控的时候才有。
 </pre>
