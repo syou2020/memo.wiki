@@ -1,0 +1,1 @@
+[Linux查看系统信息的一些命令及查看已安装软件包的命令 ](https://www.cnblogs.com/wangkongming/p/4531341.html)
