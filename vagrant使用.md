@@ -16,7 +16,7 @@ vagrant -v
 #仮想マシン構築例
 #Boxを検索
 https://app.vagrantup.com/boxes/search
-
+http://www.vagrantbox.es
 
 #まず、わかりやすいようにVagrant専用のフォルダを作成します。
 mkdir C:\Vagrant & cd C:\Vagrant
