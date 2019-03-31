@@ -18,4 +18,5 @@ psycopg2
 
 script path:...\runtime\python\Lib\site-packages\scrapy\cmdline.py
 parameter:crawl spiderName -o outfileName.csv
+python interpreter: anaconda python path
 </pre>
