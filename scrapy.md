@@ -15,4 +15,7 @@ selenium
 scrapy_splash
 twisted
 psycopg2
+
+script path:...\runtime\python\Lib\site-packages\scrapy\cmdline.py
+parameter:crawl spiderName -o outfileName.csv
 </pre>
